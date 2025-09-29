@@ -282,11 +282,3 @@ docker run -p 3000:3000 apis-rest-crud
 5. Abre un Pull Request explicando cambios.
 
 Estándares de código: Usa ESLint y Prettier (ejecuta `pnpm run lint`). Mantén commits atómicos y describe el "porqué" en mensajes.
-
-## Licencia
-
-Este proyecto está bajo la [Licencia MIT](LICENSE). Ver [LICENSE](LICENSE) para detalles.
-
-_Última Actualización: Sun Sep 28 2025_
-
-Para reportar issues o feedback, visita [https://github.com/sst/opencode/issues](https://github.com/sst/opencode/issues).

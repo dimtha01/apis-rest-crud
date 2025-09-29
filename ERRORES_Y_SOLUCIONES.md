@@ -66,11 +66,3 @@ Si encuentras nuevos errores o mejoras en soluciones:
 5. Abre un Pull Request con detalles del error, causa y solución.
 
 Estándares: Incluye logs de errores originales y comandos de verificación. Usa ESLint y ejecuta `npm run lint` antes de commit.
-
-## Licencia
-
-Este documento está bajo la [Licencia MIT](LICENSE). Ver [LICENSE](LICENSE) para detalles.
-
-_Última Actualización: Sun Sep 28 2025_
-
-Para reportar issues o feedback, visita [https://github.com/sst/opencode/issues](https://github.com/sst/opencode/issues).
