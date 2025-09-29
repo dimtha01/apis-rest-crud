@@ -1,0 +1,19 @@
+Resumen de Errores Resueltos en el Proyecto NestJS con Prisma
+
+1. Error: Module '"@prisma/client"' has no exported member 'Task' (en task.controller.ts y task.service.ts).
+   - Causa: El cliente de Prisma no se había generado correctamente debido a una configuración de salida personalizada en schema.prisma (output = "../generated/prisma"), lo que impedía que los tipos como 'Task' se exportaran en la ubicación estándar.
+   - Solución: Eliminé la línea de salida personalizada en prisma/schema.prisma y ejecuté 'npx prisma generate' para regenerar el cliente en la ubicación predeterminada (node_modules/@prisma/client). Esto permitió importar 'Task' correctamente.
+
+2. Error: Problemas de tipos en métodos como createTask(@Body() data: Task), debido a 'isolatedModules' y 'emitDecoratorMetadata' habilitados en tsconfig.json.
+   - Causa: El tipo 'Task' incluye campos como 'id' (autogenerado), pero en operaciones como create/update, no se debe pasar 'id'. TypeScript es estricto con estos flags, causando mismatch en los tipos de entrada para Prisma.
+   - Solución: Cambié los tipos de entrada a 'Prisma.TaskCreateInput' para create y 'Prisma.TaskUpdateInput' para update. Agregué el import de 'Prisma' desde '@prisma/client'. Esto asegura que solo se pasen campos válidos para cada operación.
+
+3. Errores en métodos del controller: Métodos async no retornaban valores y faltaban awaits en llamadas al service (ej. this.taskService.findAll; sin return).
+   - Causa: Los métodos del controller no implementaban correctamente las operaciones async, lo que podía causar errores de compilación o runtime (promesas no resueltas).
+   - Solución: Agregué 'return await' en cada método del controller para llamar y retornar los resultados del service (ej. return await this.taskService.findAll();). Esto asegura que las respuestas HTTP incluyan los datos esperados.
+
+4. Error: @prisma/client did not initialize yet. Please run "prisma generate" and try to import it again.
+   - Causa: Import incorrecto en src/prisma/prisma.service.ts desde '@prisma/client/extension' (extensión no estándar), lo que impedía la inicialización del cliente de Prisma.
+   - Solución: Cambié el import a 'from @prisma/client' y ejecuté 'npx prisma generate' para regenerar e inicializar correctamente el cliente.
+
+Estos cambios resolvieron todos los errores de compilación y runtime. Recomendación: Siempre ejecuta 'npx prisma generate' después de modificar schema.prisma o imports relacionados, y verifica la documentación de Prisma para configuraciones de NestJS.
